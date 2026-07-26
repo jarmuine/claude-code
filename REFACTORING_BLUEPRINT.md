@@ -3,7 +3,7 @@
 **Title**: Deep Refactoring of Claude Code (CC-RS) into a Rust-Based Modular and Composable Architecture
 **Date**: 2026-07-26
 **Status**: Strategic Architecture Document — **Revised Edition (Evidence Pass)**
-**Version**: 2.1 (Corrected current-state data, narrowed scope, deepened interface/security/risk sections)
+**Version**: 2.1.1 (v2.1 corrected current-state data, narrowed scope, deepened interface/security/risk sections; v2.1.1 applies the post-review accuracy pass — see §0.1)
 
 > **Review verdict carried into this revision**: *Approve the architectural direction (hybrid Rust core for correctness/perf/safety, TypeScript for UX/extensibility). Reject v2.0 as an implementation-ready plan.* v2.1 exists to close the gaps identified in that review before any Rust production code is written. See §0 for a full changelog against v2.0.
 
@@ -21,12 +21,25 @@ v2.0 was reviewed against the actual repository snapshot. The review's findings 
 | 4 | Roadmap escalated straight to a "Rust Kernel" owning execution, session state, streaming, MCP, LSP, sandboxing, tools, telemetry, and plugins | §3 and §5 replace "Rust Kernel" with **Rust Capability Services** — a narrower, incrementally-provable scope. Kernel-level ownership is deferred to a possible future phase, gated on evidence |
 | 5 | JSON-RPC surface listed 8 methods with no versioning, cancellation, streaming, or failure-mode semantics | §8 expands the protocol contract to cover versioning, cancellation, backpressure, partial output, idempotency, and degraded-mode behavior |
 | 6 | Performance targets (e.g., "Bash spawn + capture: 3ms", "File read 100MB: 8ms") presented as targets with no baseline | §7 reframes these as **hypotheses**, gated behind a required Phase 0 benchmarking effort; the numbers are removed as commitments |
-| 7 | Security model was Linux-only (Landlock/seccomp) and omitted TOCTOU, symlinks, fd inheritance, cross-platform behavior, credential isolation | §6 is substantially expanded, including an explicit macOS/Linux/WSL parity requirement and a "no OS-level enforcement exists on macOS/WSL today, so parity must be designed for, not assumed" caveat |
+| 7 | Security model was Linux-only (Landlock/seccomp) and omitted TOCTOU, symlinks, fd inheritance, cross-platform behavior, credential isolation | §6 is substantially expanded, including an explicit macOS/Linux/WSL parity requirement and a "uniform Linux-style OS-level enforcement does not exist across macOS/WSL; parity must be designed and verified per platform, not assumed" caveat (§6.2 details the per-platform primitives that *do* exist — e.g. Seatbelt/`sandbox-exec` on macOS, Linux primitives inherited inside the WSL VM) |
 | 8 | Risk matrix omitted distribution/signing, protocol drift, plugin ecosystem breakage detail, rollback strategy | §10 adds 10 additional risks identified in review |
 | 9 | Component inventory said "See original table" | §9 is now a real, filled-in inventory |
 | 10 | Immediate next steps recommended approving v2.0 for execution within 7 days | §14 replaces this with a Phase 0 evidence-gathering plan; **this document explicitly does not request approval to begin Rust production coding** |
 
 **Approval status of this revision**: *Draft — for review.* Phase 0 (§14) must be completed and its outputs attached to this document before any phase that produces Rust code intended for production use.
+
+### 0.1 Changelog: v2.1 → v2.1.1 (Post-Review Accuracy Pass)
+
+v2.1 was reviewed and assessed as "approve as a revised strategic draft, with small factual/wording fixes before it can be treated as authoritative." Those fixes are applied here; none of them change the architectural direction.
+
+| # | v2.1 Issue | v2.1.1 Fix |
+|---|---|---|
+| 1 | Tool count stated as "43 tool implementations" / "43 subdirectories confirmed" | §2.1 now reports the measured figure: `src/tools/` has **42** first-level subdirectories, of which **~40** are tool implementations (`shared/` and `testing/` are not tools) |
+| 2 | Terminal UI row retained the stale, unverified "~140 files" | §2.1 now reports measured counts: `components/` = **389** TS/TSX files, `ink/` = **96**, **485** combined; categorization of which are genuinely UI-owned is flagged as Phase 0 work |
+| 3 | Changelog item 7 said "no OS-level enforcement exists on macOS/WSL today", contradicting §6.2 | Softened to "uniform Linux-style OS-level enforcement does not exist across macOS/WSL; parity must be designed and verified per platform," consistent with §6.2's Seatbelt/`sandbox-exec` and WSL discussion |
+| 4 | §8.2 pre-selected Rust `serde` + `ts-rs` as schema source of truth, ahead of the Phase 0 transport/IDL ADR | §8.2 (and §12.3) now require *a* single source of truth — language-neutral IDL/JSON Schema **or** Rust-derived — with the choice deferred to the Phase 0 ADR |
+| 5 | §11 sandbox divergence target of "0%" was not operational, and conflicted with "near-zero divergence" elsewhere | §11, §5.5, and §9 now use a single formulation: **0 unexplained high/critical divergences**, with intentional divergences documented, reviewed, and test-covered |
+| 6 | §9 titled "Component Inventory & Ownership" but deliberately listed no owners | Retitled **"Component Inventory & Migration Responsibilities"**, with an explicit note that owners are TBD by engineering management during Phase 0 staffing |
 
 ---
 
@@ -69,9 +82,9 @@ The table below reports **measured** line counts and file sizes from the reposit
 |---|---|---|---|---|---|
 | Runtime | Bun + TypeScript (strict) | — | — | `main.tsx`, `QueryEngine.ts` | Medium |
 | CLI Framework | Commander.js + custom parsing | `commands.ts`: 754 | 25.2 KB | `commands.ts`, `main.tsx` | Low |
-| Terminal UI | React 18 + Ink | ~140 files (unverified count, needs re-audit) | — | `components/`, `ink/` | Low |
+| Terminal UI | React 18 + Ink | `components/`: **389** TS/TSX files; `ink/`: **96** TS/TSX files (**485** combined) | — | `components/`, `ink/` | Low |
 | Core LLM Engine | `QueryEngine` + streaming | **1,295** (not ~46,000) | 46.6 KB | `QueryEngine.ts` | **High** (coupling, not raw size) |
-| Tool System | `Tool.ts` + 43 tool implementations | **792** (not ~29,000) | 29.5 KB | `Tool.ts`, `tools/` (43 subdirectories confirmed) | **High** |
+| Tool System | `Tool.ts` + **~40** tool implementation directories | **792** (not ~29,000) | 29.5 KB | `Tool.ts`, `tools/` (**42** first-level subdirectories measured, including the non-tool `shared/` and `testing/` directories) | **High** |
 | Permission System | Runtime checks + hooks | not yet measured | — | `hooks/toolPermission/` | **High** |
 | Sandbox | Config-driven adapter over `@anthropic-ai/sandbox-runtime` | `sandbox-adapter.ts`: 985 | — | `utils/sandbox/sandbox-adapter.ts`, `sandbox-ui-utils.ts` | **Critical** |
 | Bridge / Remote | WebSocket + JWT | not yet measured | — | `bridge/` | Medium |
@@ -79,9 +92,9 @@ The table below reports **measured** line counts and file sizes from the reposit
 | Plugin / Skill System | Dynamic loader | not yet measured | — | `plugins/`, `skills/`, `utils/plugins/` | Medium |
 | **Total `src/` (TS/TSX)** | | **~512,000 lines** | | | |
 
-**Correction note**: v2.0's per-file "Estimated LOC" column (`~46k` for `QueryEngine.ts`, `~29k` for `Tool.ts`, `~25k` for `commands.ts`) matches those files' sizes **in kilobytes**, not their line counts. The actual line counts are two orders of magnitude smaller. This does not change the fact that the aggregate `src/` tree is large (~512k lines total across ~140+ UI files and dozens of tool modules), but it does change the prioritization logic: `QueryEngine.ts` and `Tool.ts` are important because of **coupling and responsibility sprawl**, not because they are individually enormous files. Any future revision of this document must state explicitly whether a number is a line count, a byte/KB size, or a file count, and should be regenerated with `wc -l` / `du -k` against the actual tree rather than estimated.
+**Correction note**: v2.0's per-file "Estimated LOC" column (`~46k` for `QueryEngine.ts`, `~29k` for `Tool.ts`, `~25k` for `commands.ts`) matches those files' sizes **in kilobytes**, not their line counts. The actual line counts are two orders of magnitude smaller. This does not change the fact that the aggregate `src/` tree is large (~512k lines total across 485 UI-adjacent `components/` + `ink/` files and ~40 tool implementation directories), but it does change the prioritization logic: `QueryEngine.ts` and `Tool.ts` are important because of **coupling and responsibility sprawl**, not because they are individually enormous files. Any future revision of this document must state explicitly whether a number is a line count, a byte/KB size, or a file count, and should be regenerated with `wc -l` / `du -k` against the actual tree rather than estimated.
 
-**Outstanding**: the "not yet measured" rows above should be filled in with real counts as part of Phase 0 (§14) rather than re-estimated.
+**Outstanding**: the "not yet measured" rows above should be filled in with real counts as part of Phase 0 (§14) rather than re-estimated. The UI file counts are raw file counts only: how many of the 485 `components/` + `ink/` files are genuinely UI-owned (versus shared utilities, hooks, or test scaffolding co-located under those trees) still requires a Phase 0 ownership/categorization audit.
 
 ### 2.2 Detailed Pain Points
 
@@ -252,7 +265,7 @@ Each migration requires: feature flag, parity test suite passing, rollback path 
 
 Move sandbox **enforcement** (not just evaluation) into Rust only after:
 
-- `SandboxPolicyEvaluator` (§5.2) has run in shadow mode long enough to have near-zero divergence from the existing adapter's decisions
+- `SandboxPolicyEvaluator` (§5.2) has run in shadow mode long enough to reach **0 unexplained high/critical divergences** from the existing adapter's decisions, with every intentional divergence documented, reviewed, and test-covered (§11)
 - Cross-platform parity is designed for explicitly: Linux gets Landlock/seccomp; macOS and WSL need their own enforcement strategy (Seatbelt/sandbox-exec on macOS; WSL inherits Linux primitives but with virtualization caveats that must be tested, not assumed) — see §6.4
 - Fallback behavior (sandbox unavailable → warn-and-continue vs. warn-and-block) matches or improves on current behavior, and is a deliberate, documented policy choice, not an accident of implementation
 
@@ -386,7 +399,7 @@ This list is intentionally still incomplete — it is a starting point for the P
 - Additive (minor) changes: new optional fields, new methods. Must not break older peers.
 - Breaking (major) changes: require a negotiated capability handshake at session start (`capability.negotiate`) before either side sends versioned methods.
 - A compatibility matrix (which TS runtime versions can talk to which Rust service versions) must be documented and tested in CI, not left implicit.
-- Schemas are the source of truth (Rust `serde`-derived, generating TypeScript types via `ts-rs` or similar) — not maintained by hand in two languages.
+- Schemas must have a **single source of truth** — either a language-neutral IDL / JSON Schema from which both Rust and TypeScript types are generated, or Rust `serde`-derived schemas emitting TypeScript via `ts-rs` **if the Phase 0 transport/IDL ADR (§14) selects that approach**. What must not happen is hand-maintained types in two languages. This document does not pre-select Rust as the protocol authority; that is an ADR output, not an assumption.
 
 ### 8.3 Cancellation, Abort, and Timeout Semantics
 
@@ -434,9 +447,11 @@ Additions vs. v2.0: `platform` (since enforcement differs by OS, §6.2), `enforc
 
 ---
 
-## 9. Component Inventory & Ownership (Filled In)
+## 9. Component Inventory & Migration Responsibilities (Filled In)
 
 This replaces v2.0's placeholder ("See original table"). This is a **starting inventory**, to be corrected and extended as Phase 0 measurement work proceeds — cells marked "TBD" require Phase 0 investigation, not invention.
+
+> **On ownership**: this table deliberately assigns *migration responsibilities* (phase, risk, parity requirement, fallback) but **no named owners**. Per-component ownership is an organizational decision — **Owner: TBD by engineering management during Phase 0 staffing (§14)** — and is intentionally out of scope for an architecture document.
 
 | Component | Current TS Location | Proposed Rust Crate/Module | Migration Phase | Risk Level | Test Coverage Today | Parity Requirement | Fallback Behavior |
 |---|---|---|---|---|---|---|---|
@@ -445,7 +460,7 @@ This replaces v2.0's placeholder ("See original table"). This is a **starting in
 | File write/edit | `src/tools/FileEditTool/`, `src/tools/FileWriteTool/` | `cc-rs-fs` (write surface, later) | Phase 3, after read surface is stable | High (side-effecting) | TBD | Identical diff/patch semantics, permission checks, and sandbox interaction | Fall back to TS; write path stays TS-primary longer than read path |
 | Process execution (Bash) | `src/tools/BashTool/` | `cc-rs-proc` | Phase 1 (audit only) → Phase 3 (enforce) | **High** | TBD | Identical stdout/stderr interleaving, exit codes, timeout behavior, sandbox interaction | Audit mode never blocks; TS remains authoritative until parity proven |
 | Process execution (PowerShell) | `src/tools/PowerShellTool/` | Likely deferred — Windows-only concerns, low current usage assumed (TBD, verify) | Deferred | Medium | TBD | TBD | TS-only until scoped |
-| Sandbox policy evaluation | `src/utils/sandbox/sandbox-adapter.ts` | `cc-rs-sandbox-eval` | Phase 1 (shadow) → Phase 4 (enforce) | **Critical** | TBD | Must match `convertToSandboxRuntimeConfig` decisions exactly across all `SETTING_SOURCES` precedence cases | Never enforces until shadow-mode divergence is near zero over a defined burn-in window |
+| Sandbox policy evaluation | `src/utils/sandbox/sandbox-adapter.ts` | `cc-rs-sandbox-eval` | Phase 1 (shadow) → Phase 4 (enforce) | **Critical** | TBD | Must match `convertToSandboxRuntimeConfig` decisions exactly across all `SETTING_SOURCES` precedence cases | Never enforces until shadow mode shows 0 unexplained high/critical divergences over a defined burn-in window (§11) |
 | Sandbox enforcement (OS-level) | External (`@anthropic-ai/sandbox-runtime`) | Possibly wraps or replaces this dependency; TBD via ADR | Phase 4 | **Critical** | TBD | Platform parity (§6.2) — explicit design needed for macOS/WSL, not assumed | Falls back to current adapter/runtime dependency |
 | Tool abstraction (`Tool<...>`) | `src/Tool.ts` | N/A directly — split first (§5.3) into `ToolDescriptor`/`ToolPolicy`/`ToolExecutor`/etc. | Phase 2 (prerequisite) | High (coupling risk) | TBD | Must preserve all current tool behaviors through the split, verified via golden tests | N/A — this is a TS-side refactor before Rust involvement |
 | `QueryEngine` / session state | `src/QueryEngine.ts` | Not proposed for migration in this document (§5.6) | Deferred, evidence-gated | Very High | TBD | N/A until evidence phase | N/A |
@@ -497,7 +512,7 @@ v2.0 published target numbers (e.g., cold start <600ms, tool overhead <5ms, 85%+
 |---|---|---|---|---|
 | Cold start time (`claude -p`) | **To be measured in Phase 0** | TBD, set relative to measured baseline | `hyperfine` | Not yet measured |
 | Tool execution overhead (end-to-end, including permission/UI/sandbox) | **To be measured in Phase 0** | TBD | Custom benchmark, matches §7.3 methodology | Not yet measured |
-| Sandbox policy divergence (Rust shadow vs. TS adapter) | N/A (new metric) | 0% before any enforcement cutover (§5.2, §9) | Shadow-mode comparison logging | New |
+| Sandbox policy divergence (Rust shadow vs. TS adapter) | N/A (new metric) | **0 unexplained high/critical divergences** before any enforcement cutover (§5.2, §9). Any *intentional* divergence from current TS behavior (e.g. fixing an existing permissive bug) must be documented, reviewed, and covered by a regression test before it counts as explained | Shadow-mode comparison logging, plus a reviewed divergence register | New |
 | Sandbox violations (false positives after Rust cutover) | N/A | To be set after baseline false-positive rate under current adapter is known | Telemetry | Not yet measured |
 | Memory-safety incidents | **Needs sourcing from incident tracker/issue history**, not asserted as "occasional" | 0 for migrated components | Production monitoring | Needs sourcing |
 | % of tool executions via Rust (post cutover) | 0% | Set per-component after Phase 3 exit criteria (§5.4), not a single global 85% figure | Feature flag analytics | Revised — single aggregate target removed as premature |
@@ -523,7 +538,7 @@ v2.0 published target numbers (e.g., cold start <600ms, tool overhead <5ms, 85%+
 ### 12.3 Developer Experience
 
 - `cargo xtask` (or equivalent) for common development tasks, once a Rust workspace exists
-- Generated TypeScript types from Rust schemas (`ts-rs` or similar) — schema is the source of truth (§8.2), not hand-synced types
+- Generated TypeScript types from whichever schema source the Phase 0 ADR selects (language-neutral IDL/JSON Schema, or Rust `serde` + `ts-rs`) — a single schema source of truth (§8.2), not hand-synced types
 - Documentation of the shadow-mode/audit-mode workflow so contributors understand why a "finished" Rust component isn't yet load-bearing
 
 ---
