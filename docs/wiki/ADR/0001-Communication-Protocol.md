@@ -32,7 +32,7 @@ We will use **JSON-RPC 2.0 over stdio** as the primary communication protocol, w
 
 ## Consequences
 
-- We must maintain a formal method catalog (see [[API-Reference/JSON-RPC|JSON-RPC Reference]])
+- We must maintain a formal method catalog (see [JSON-RPC Reference](../API-Reference/JSON-RPC.md))
 - Error handling must be consistent across both sides
 - Performance-sensitive paths may later move to shared memory
 

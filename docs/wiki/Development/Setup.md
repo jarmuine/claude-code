@@ -1,53 +1,68 @@
 # Development Environment Setup
 
-## Prerequisites
-
-- Rust (latest stable via rustup)
-- Node.js 20+ / Bun
-- Linux (recommended for Landlock/seccomp testing)
-- Docker (for integration tests)
+> **Current Status**: This repository is in **Phase 0** — the evidence-gathering and planning phase. No Rust workspace or JavaScript package manifest has been initialized yet. The Rust Capability Services described in the [Architecture documentation](docs/wiki/Architecture/Rust-Kernel.md) are **planned, not implemented**.
 
 ---
 
-## Quick Start
+## Prerequisites for Phase 0
 
-```bash
-# Clone and enter the repo
-git clone <repo>
-cd CC-RS
+- Git (for repository access)
+- A text editor (VS Code recommended with TypeScript support)
+- Access to the existing TypeScript source in `src/`
 
-# Install Rust workspace dependencies
-cd rust && cargo build
+---
 
-# Install TypeScript dependencies
-bun install
+## Repository Structure (Current State)
 
-# Run the hybrid system in development mode
-bun run dev --rust-kernel
 ```
+CC-RS/
+├── src/                    # TypeScript source (current production code)
+│   ├── tools/              # Tool implementations (~42 first-level directories)
+│   ├── components/         # UI components (389 TS/TSX files)
+│   ├── ink/                # Ink/React components (96 TS/TSX files)
+│   └── ...
+├── docs/wiki/              # Documentation wiki (MkDocs)
+├── REFACTORING_BLUEPRINT.md  # Architecture blueprint (authoritative)
+├── CONTRIBUTING.md          # Contribution guidelines
+└── mkdocs.yml              # Wiki build configuration
+```
+
+---
+
+## Planned Build Requirements (Post-Phase 0)
+
+Once Phase 0 evidence is complete and Phase 1 begins:
+
+| Requirement | Status | Notes |
+|-------------|--------|-------|
+| Rust (stable) | Planned | Required for capability services |
+| Bun / Node.js 20+ | Planned | For TypeScript runtime and build tooling |
+| Docker | Planned | For integration tests |
+| Linux | Recommended | For Landlock/seccomp sandbox testing |
 
 ---
 
 ## Recommended IDE Setup
 
-- VS Code + rust-analyzer + TypeScript extensions
-- Recommended extensions: "Even Better TOML", "crates", "Ink Snippets"
+- VS Code with TypeScript extensions
+- For future Rust work: `rust-analyzer`, "Even Better TOML", "crates"
 
 ---
 
-## Running Tests
+## Contributing During Phase 0
 
-```bash
-# Rust
-cargo test --workspace
+During Phase 0, contributions focus on:
 
-# TypeScript
-bun test
+1. **Evidence gathering**: Benchmarking, measurement, documentation
+2. **Architecture decisions**: ADRs for transport, sandbox approach, distribution
+3. **Test harness development**: Golden tests capturing current behavior
 
-# End-to-end hybrid tests
-bun run test:e2e
-```
+See [REFACTORING_BLUEPRINT.md](REFACTORING_BLUEPRINT.md) §14 for the Phase 0 checklist.
 
 ---
 
-*See [[Build-Test|Development/Build-Test]] for advanced commands.*
+## Running Tests (Current State)
+
+> No test runner is configured for this snapshot. Test infrastructure will be established during Phase 0.
+
+Current TypeScript source can be explored directly in `src/`. The [Blueprint §12](docs/wiki/Home.md) describes the planned testing strategy.

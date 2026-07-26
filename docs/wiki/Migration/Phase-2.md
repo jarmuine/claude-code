@@ -62,4 +62,4 @@
 
 ---
 
-*Next*: [[Phase 3|Migration/Phase-3]] — Coexistence & Migration.
+*Next*: [Phase 3: Coexistence & Migration](Phase-3.md).

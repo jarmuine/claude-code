@@ -63,4 +63,4 @@
 
 ---
 
-*Next*: [[Phase 4|Migration/Phase-4]] — Kernel Dominance.
+*Next*: [Phase 4: Kernel Dominance](Phase-4.md).

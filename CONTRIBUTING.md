@@ -28,20 +28,9 @@ This document explains how to contribute effectively. For detailed documentation
 
 ## Development Setup
 
-```bash
-# Clone the repository
-git clone https://github.com/Abdus2023/CC-RS.git
-cd CC-RS
+> **Note**: The Rust workspace and JavaScript package manifest have not yet been initialized. This repository currently contains TypeScript source code that requires further setup. See the [Development Setup](docs/wiki/Development/Setup.md) wiki page for current status and requirements.
 
-# Rust workspace
-cd rust && cargo build
-
-# TypeScript / Bun
-bun install
-
-# Run in hybrid development mode
-bun run dev --rust-kernel
-```
+For the current Phase 0 scope (evidence gathering and planning), no build commands are required — review the [Migration Roadmap](docs/wiki/Migration/Roadmap.md) for the phased plan.
 
 See the full [Setup Guide](docs/wiki/Development/Setup.md) for more details.
 
@@ -61,10 +50,7 @@ See the full [Setup Guide](docs/wiki/Development/Setup.md) for more details.
 
 ## Code Standards
 
-### Rust
-- Run `cargo clippy -- -D warnings`
-- Write unit + integration tests
-- Follow the existing module structure
+> **Note**: Rust contribution guidelines apply only after the Phase 0 evidence pass is complete and a Rust workspace is initialized. See [REFACTORING_BLUEPRINT.md](REFACTORING_BLUEPRINT.md) §14 for the required pre-Rust checklist.
 
 ### TypeScript
 - Strict mode enabled
@@ -89,6 +75,8 @@ All significant changes must include updates to the wiki:
 - New subsystems → Add page under `Architecture/`
 - Migration changes → Update relevant Phase page
 - Security changes → Update `Security/` section
+
+> **Wiki link note**: Use standard Markdown links (relative paths or `[text](url)`) rather than Docsify-style `[[target|label]]` syntax, as this wiki is built with MkDocs.
 
 ---
 

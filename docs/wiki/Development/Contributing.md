@@ -12,8 +12,8 @@ All contributors are expected to follow the project's Code of Conduct (see `CODE
 
 ## Getting Started
 
-1. Read the [[Home|Home]] and [[Architecture/Overview|Architecture Overview]]
-2. Set up your [[Development/Setup|development environment]]
+1. Read the [Home](../Home.md) and [Architecture Overview](../Architecture/Overview.md)
+2. Set up your [development environment](Setup.md)
 3. Pick an issue labeled `good first issue` or `help wanted`
 
 ---
@@ -35,7 +35,7 @@ All contributors are expected to follow the project's Code of Conduct (see `CODE
 ### 3. Documentation
 
 - Every new subsystem must have a wiki page
-- Update the [[Migration/Roadmap|Roadmap]] if your change affects phases
+- Update the [Migration Roadmap](../Migration/Roadmap.md) if your change affects phases
 
 ### 4. Pull Request Process
 

@@ -70,4 +70,4 @@ The architecture is designed to support future SOC 2, ISO 27001, and FedRAMP req
 
 ---
 
-*Next*: Read the [[Capabilities|Security/Capabilities]] page.
+*Next*: Read the [Capabilities](Capabilities.md) page.

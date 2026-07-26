@@ -57,10 +57,10 @@ All communication is **strongly typed** and **versioned**.
 ## Core Subsystems
 
 ### Rust Kernel
-- [[Rust-Kernel|Rust Kernel Subsystems]]
+- [Rust Kernel Subsystems](Rust-Kernel.md)
 
 ### TypeScript Runtime
-- [[TypeScript-Runtime|TypeScript Runtime Subsystems]]
+- [TypeScript Runtime Subsystems](TypeScript-Runtime.md)
 
 ---
 
@@ -78,6 +78,6 @@ All communication is **strongly typed** and **versioned**.
 
 ## Next Steps
 
-- Read the [[Layers|detailed layer breakdown]]
-- Explore the [[Rust Kernel|Rust Kernel documentation]]
-- Review the [[Migration Roadmap|Migration Roadmap]]
+- Read the [detailed layer breakdown](Layers.md)
+- Explore the [Rust Kernel documentation](Rust-Kernel.md)
+- Review the [Migration Roadmap](../Migration/Roadmap.md)

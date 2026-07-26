@@ -72,4 +72,4 @@ All events are logged with trace IDs for observability.
 
 ---
 
-*See also: [[Rust-Kernel|Rust Kernel Subsystems]] and the Execution Engine.*
+*See also: [Rust Kernel Subsystems](Rust-Kernel.md) and the Execution Engine.*

@@ -66,4 +66,4 @@ The boundary between layers is **formal and versioned**:
 
 ---
 
-*This page complements the high-level [[Overview|Architecture Overview]].*
+*This page complements the high-level [Architecture Overview](Overview.md).*

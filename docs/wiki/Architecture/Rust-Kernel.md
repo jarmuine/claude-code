@@ -107,8 +107,8 @@ pub enum Capability {
 
 ## 8. State Machine
 
-See the [[State Machine Diagram|Architecture/State-Machine]] for visual representation.
+See the [State Machine Diagram](State-Machine.md) for visual representation.
 
 ---
 
-*This subsystem documentation is the authoritative reference for Rust kernel implementation.*
+*This subsystem documentation describes the **proposed/planned** Rust Capability Services architecture. It is intended to guide Phase 0 scoping and Phase 1 implementation — it is **not** an authoritative implementation reference because no Rust code has been written yet. See [REFACTORING_BLUEPRINT.md](../REFACTORING_BLUEPRINT.md) for the authoritative architectural direction, which explicitly states "No Rust workspace is initialized in Phase 0."

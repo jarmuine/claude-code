@@ -76,4 +76,4 @@ When a capability cannot be automatically granted, the TypeScript layer shows a 
 
 ---
 
-*Next*: [[Sandbox|Security/Sandbox]] enforcement details.
+*Next*: [Sandbox](Sandbox.md) enforcement details.

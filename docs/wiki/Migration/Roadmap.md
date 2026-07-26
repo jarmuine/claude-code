@@ -8,19 +8,21 @@ The refactoring follows a **four-phase, incremental** strategy designed to minim
 
 ## Phase Timeline
 
-| Phase | Name                    | Duration     | Start Date   | Key Deliverables                              | Risk Level |
-|-------|-------------------------|--------------|--------------|-----------------------------------------------|------------|
-| 0     | Foundation              | 4 weeks      | 2026-08-01   | Rust workspace, JSON-RPC contract, bindings   | Low        |
-| 1     | Core Primitives         | 6 weeks      | 2026-08-20   | Bash, File, Grep tools + Sandbox Manager      | Medium     |
-| 2     | Execution Engine        | 8 weeks      | 2026-10-01   | Full agent loop, state machine, native MCP    | Medium     |
-| 3     | Coexistence & Migration | 10 weeks     | 2026-11-15   | `RustBridge`, gradual tool migration          | Medium     |
-| 4     | Kernel Dominance        | 4+ months    | 2027-02-01   | Session persistence, headless mode, WASM      | Low        |
+| Phase | Name                    | Duration     | Start Date   | End Date     | Key Deliverables                              | Risk Level |
+|-------|-------------------------|--------------|--------------|--------------|-----------------------------------------------|------------|
+| 0     | Evidence & Contract     | 4 weeks      | 2026-08-01   | 2026-08-29   | Benchmarks, ADRs, golden test harness          | Low        |
+| 1     | Capability Services     | 6 weeks      | 2026-09-02   | 2026-10-14   | Grep/glob shadow mode, SafeFs audit, CI setup  | Medium     |
+| 2     | Execution Engine        | 8 weeks      | 2026-10-15   | 2026-12-09   | Full agent loop, state machine, native MCP     | Medium     |
+| 3     | Coexistence & Migration | 10 weeks     | 2026-12-10   | 2027-02-17   | `RustBridge`, gradual tool migration           | Medium     |
+| 4     | Kernel Dominance        | 4+ months    | 2027-02-18   | 2027-06+     | Session persistence, headless mode, WASM      | Low        |
+
+> **Note on overlaps**: Phases are sequential. Phase 1 begins only after Phase 0 deliverables are reviewed and approved per [REFACTORING_BLUEPRINT.md](../REFACTORING_BLUEPRINT.md) §14.
 
 ---
 
 ## Visual Roadmap
 
-See the [[Gantt Chart|Architecture/Migration-Gantt]] in the Architecture section.
+> The Gantt chart is planned for Phase 0 delivery. It will be added as `docs/wiki/Architecture/Migration-Gantt.md` once the Phase 0 evidence pass is complete and dates are confirmed.
 
 ---
 
@@ -55,4 +57,4 @@ See the [[Gantt Chart|Architecture/Migration-Gantt]] in the Architecture section
 
 ---
 
-*Next*: Read the detailed [[Phase 0|Migration/Phase-0]] plan.
+*Next*: Read the detailed [Phase 0 plan](Phase-0.md).
