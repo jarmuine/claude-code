@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Claude Code Hybrid Wiki</title>
+  <meta name="description" content="Official documentation for the Rust + TypeScript refactoring of Claude Code">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Docsify Vue Theme -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
+  
+  <!-- Optional: Add Prism for better code highlighting -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1/themes/prism.css">
+  
+  <style>
+    :root {
+      --docsify-theme-color: #6366f1;
+    }
+    .sidebar {
+      padding-top: 20px;
+    }
+    .markdown-section {
+      max-width: 920px;
+    }
+    .sidebar-nav ul li strong {
+      color: #6366f1;
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    window.$docsify = {
+      name: 'Claude Code Hybrid Wiki',
+      repo: 'https://github.com/Abdus2023/CC-RS',
+      
+      // Sidebar
+      loadSidebar: true,
+      loadNavbar: false,
+      subMaxLevel: 3,
+      
+      // Search
+      search: {
+        maxAge: 86400000, // 1 day
+        paths: 'auto',
+        placeholder: 'Search documentation...',
+        noData: 'No results found!',
+        depth: 3
+      },
+      
+      // Appearance
+      themeColor: '#6366f1',
+      auto2top: true,
+      relativePath: true,
+      
+      // Plugins configuration
+      plugins: [
+        // Footer plugin
+        function(hook) {
+          hook.beforeEach(function(html) {
+            const footer = `
+              <hr>
+              <footer style="opacity:0.6; font-size:0.85em; text-align:center;">
+                Claude Code Hybrid Refactoring • 
+                <a href="https://github.com/Abdus2023/CC-RS">GitHub</a> • 
+                <a href="https://github.com/Abdus2023/CC-RS/tree/main/docs">Source</a>
+              </footer>
+            `;
+            return html + footer;
+          });
+        }
+      ]
+    };
+  </script>
+
+  <!-- Core Docsify -->
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4"></script>
+  
+  <!-- Search Plugin -->
+  <script src="https://cdn.jsdelivr.net/npm/docsify/lib/plugins/search.min.js"></script>
+  
+  <!-- Mermaid Diagram Support -->
+  <script src="https://cdn.jsdelivr.net/npm/docsify-mermaid@latest/dist/docsify-mermaid.min.js"></script>
+  
+  <!-- Optional: Copy Code Button -->
+  <script src="https://cdn.jsdelivr.net/npm/docsify-copy-code/dist/docsify-copy-code.min.js"></script>
+  
+  <!-- Optional: Emoji Support -->
+  <script src="https://cdn.jsdelivr.net/npm/docsify/lib/plugins/emoji.min.js"></script>
+  
+  <script>
+    // Initialize Mermaid when available
+    if (window.mermaid) {
+      mermaid.initialize({ 
+        startOnLoad: true,
+        theme: 'default',
+        securityLevel: 'loose'
+      });
+    }
+  </script>
+</body>
+</html>
