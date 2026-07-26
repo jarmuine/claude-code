@@ -1,0 +1,95 @@
+site_name: Claude Code Hybrid Wiki
+site_description: Official documentation for the Rust + TypeScript refactoring of Claude Code
+site_author: Arena.ai Research Team
+site_url: https://github.com/Abdus2023/CC-RS
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.expand
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+  icon:
+    repo: fontawesome/brands/github
+
+repo_url: https://github.com/Abdus2023/CC-RS
+repo_name: Abdus2023/CC-RS
+edit_uri: edit/main/docs/wiki/
+
+nav:
+  - Home: wiki/Home.md
+  - Architecture:
+      - Overview: wiki/Architecture/Overview.md
+      - Layers: wiki/Architecture/Layers.md
+      - Rust Kernel: wiki/Architecture/Rust-Kernel.md
+      - TypeScript Runtime: wiki/Architecture/TypeScript-Runtime.md
+      - State Machine: wiki/Architecture/State-Machine.md
+  - Migration:
+      - Roadmap: wiki/Migration/Roadmap.md
+      - Phase 0 — Foundation: wiki/Migration/Phase-0.md
+      - Phase 1 — Core Primitives: wiki/Migration/Phase-1.md
+      - Phase 2 — Execution Engine: wiki/Migration/Phase-2.md
+      - Phase 3 — Coexistence: wiki/Migration/Phase-3.md
+      - Phase 4 — Kernel Dominance: wiki/Migration/Phase-4.md
+  - Security:
+      - Overview: wiki/Security/Overview.md
+      - Capabilities: wiki/Security/Capabilities.md
+      - Sandbox: wiki/Security/Sandbox.md
+      - Audit & Compliance: wiki/Security/Audit.md
+  - API Reference:
+      - JSON-RPC Interface: wiki/API-Reference/JSON-RPC.md
+  - Development:
+      - Setup: wiki/Development/Setup.md
+      - Performance Benchmarks: wiki/Development/Performance.md
+      - Contributing: wiki/Development/Contributing.md
+
+plugins:
+  - search:
+      lang: en
+  - git-revision-date-localized:
+      enable_creation_date: true
+  - mermaid2
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - tables
+  - toc:
+      permalink: true
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Abdus2023/CC-RS
+  version:
+    provider: mike
+
+copyright: Copyright &copy; 2026 Arena.ai Research — CC-RS Refactoring Project
